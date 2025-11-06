@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Menu } from "./menu";
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -12,7 +13,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <header>
+          <Menu />
+        </header>
+        {children}
+      </body>
     </html>
   );
 }

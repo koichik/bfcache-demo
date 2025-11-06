@@ -1,0 +1,27 @@
+<html>
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <header>
+      <ul>
+        <li><a href="/mpa/counter.html">MPA Counter</a></li>
+        <li><a href="/mpa/blank.html">MPA Blank</a></li>
+        <li><a href="/counter">SPA Counter</a></li>
+        <li><a href="/">SPA Blank</a></li>
+      </ul>
+    </header>
+    <main>
+      <h2>MPA Counter</h2>
+      <div>Count: <span id="count">0</span></div>
+      <button id="inc">+</button>
+    </main>
+    <script>
+      const count = document.querySelector("#count");
+      const incButton = document.querySelector("#inc");
+      inc.addEventListener("click", () => {
+        count.innerText = +count.innerText + 1;
+      });
+    </script>
+  </body>
+</html>

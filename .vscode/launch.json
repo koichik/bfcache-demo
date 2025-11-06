@@ -1,0 +1,99 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:3000"
+    },
+    {
+      "name": "pnpm dev",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["dev"],
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/.next/server/**",
+        "${workspaceFolder}/../next.js/packages/next/dist/compiled/next-server/*.js.map"
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "pnpm build",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["build"],
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/.next/server/**",
+        "${workspaceFolder}/../next.js/packages/next/dist/compiled/next-server/*.js.map"
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "pnpm start",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "pnpm",
+      "runtimeArgs": ["start"],
+      "sourceMaps": true,
+      "smartStep": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/../next.js/packages/next/dist/compiled/next-server/**",
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Custom Server dev",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/server.mjs",
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/.next/server/**",
+        "${workspaceFolder}/../next.js/packages/next/dist/compiled/next-server/*.js.map"
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Custom Server build",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/build.js",
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/.next/server/**",
+        "${workspaceFolder}/../next.js/packages/next/dist/compiled/next-server/*.js.map"
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Custom Server start",
+      "type": "node",
+      "request": "launch",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "program": "${workspaceFolder}/server.mjs",
+      "sourceMaps": true,
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/.next/server/**",
+        "${workspaceFolder}/../next.js/packages/next/dist/compiled/next-server/*.js.map"
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Chrome & Custom Server start",
+      "configurations": ["Chrome", "Custom Server start"],
+      "stopAll": false
+    }
+  ]
+}
